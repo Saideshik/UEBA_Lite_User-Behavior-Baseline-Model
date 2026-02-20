@@ -1,0 +1,29 @@
+data:
+  historical_csv: "data/raw/login_history.csv"
+  new_csv: "data/new/login_new.csv"
+  baseline_json: "data/outputs/user_baseline.json"
+  scored_csv: "data/outputs/scored_events.csv"
+  alerts_csv: "data/outputs/alerts.csv"
+
+model:
+  min_events_per_user: 40
+
+detection:
+  impossible_travel_speed_kmh: 900
+  hour_z_threshold: 2.5
+  rare_location_min_share: 0.05
+  rare_device_min_share: 0.05
+
+risk:
+  weights:
+    impossible_travel: 50
+    new_country: 30
+    new_city: 15
+    new_device: 20
+    off_hours: 15
+    failed_burst: 25
+    high_fail_ratio: 20
+    geo_jump: 15
+  severity:
+    low_max: 30
+    medium_max: 60
